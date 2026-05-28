@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "automation-simulator"
+version = "0.1.0"
+authors = [
+  { name="Automation Simulator Team" },
+]
+description = "A professional, interactive web application for simulating and visualizing DFA and NFA."
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "streamlit>=1.20.0",
+    "graphviz>=0.20.0",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/automation-simulator/automation-simulator"
+"Bug Tracker" = "https://github.com/automation-simulator/automation-simulator/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
