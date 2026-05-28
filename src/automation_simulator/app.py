@@ -1,7 +1,19 @@
 import streamlit as st
+import logging
 from .models import DFA, NFA
 from .utils import parse_set, parse_transitions, draw_graph, load_json_definition, evaluate_trace
 from .examples import EXAMPLES
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler("app.log"),
+        logging.StreamHandler()
+    ]
+)
+logger = logging.getLogger(__name__)
 
 def main():
     st.set_page_config(page_title="Automation Simulator", layout="wide", page_icon="🤖")
@@ -43,6 +55,7 @@ def main():
     """, unsafe_allow_html=True)
 
     st.markdown('<div class="title">🤖 Automation Simulator</div>', unsafe_allow_html=True)
+    logger.info("Application started")
 
     st.sidebar.title("⚙️ Settings")
 
@@ -113,12 +126,15 @@ def main():
     input_string = st.text_input("Enter String to Evaluate", input_default)
 
     if st.button("🚀 Evaluate", use_container_width=True):
+        logger.info(f"Evaluating {automaton_type} with input: '{input_string}'")
         accepted, trace = evaluate_trace(automaton, input_string, is_nfa)
 
         if accepted:
             st.success("✅ **Accepted!** The string belongs to the language.")
+            logger.info("Result: Accepted")
         else:
             st.error("❌ **Rejected.** The string does not belong to the language.")
+            logger.info("Result: Rejected")
 
         with st.expander("🔍 Show evaluation trace", expanded=True):
             for step, states_out in trace:

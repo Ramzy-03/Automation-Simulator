@@ -13,6 +13,11 @@ venv.bak/
 # Streamlit
 .streamlit/
 
+# Logs
+*.log
+app.log
+streamlit.log
+
 # IDEs
 .vscode/
 .idea/

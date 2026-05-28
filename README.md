@@ -30,9 +30,15 @@ A professional, interactive web application for simulating and visualizing Deter
 ### Prerequisites
 
 - Python 3.8 or higher.
-- [Graphviz](https://graphviz.org/download/) installed on your system and added to your PATH.
+- **Graphviz**: The application uses Graphviz for visualization.
+  - **Windows**:
+    1. Download the installer from [Graphviz Download Page](https://graphviz.org/download/#windows).
+    2. During installation, make sure to select the option to **"Add Graphviz to the system PATH for all users"** or **"Add Graphviz to the system PATH for current user"**.
+    3. Restart your terminal or computer after installation.
 
-### Installation
+### Installation & Running (Windows)
+
+The easiest way to get started on Windows is to use the provided launchers. They will automatically create a virtual environment, install dependencies, and start the app.
 
 1. **Clone the repository**:
    ```bash
@@ -40,30 +46,37 @@ A professional, interactive web application for simulating and visualizing Deter
    cd automation-simulator
    ```
 
-2. **Create a virtual environment (optional but recommended)**:
+2. **Run the application**:
+   - Double-click `Run.bat` (Command Prompt)
+   - OR run `.\Run.ps1` in PowerShell.
+
+### Manual Installation (All Platforms)
+
+1. **Create a virtual environment**:
    ```bash
    python -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
-3. **Install dependencies**:
+2. **Install the package**:
    ```bash
-   pip install -r requirements.txt
+   pip install .
    ```
 
-### Running the Application
+3. **Run the application**:
+   ```bash
+   streamlit run main.py
+   ```
 
-Simply run the provided batch file (Windows) or use the streamlit command:
+---
 
-**Windows:**
-```bash
-Run.bat
-```
+## 🛠️ Troubleshooting (Windows)
 
-**Manual:**
-```bash
-streamlit run main.py
-```
+- **'dot' is not recognized**: This means Graphviz is not in your PATH. Ensure you followed the Graphviz installation steps above and restarted your terminal.
+- **Execution Policy Error (PowerShell)**: If you cannot run `Run.ps1`, you may need to set the execution policy:
+  ```powershell
+  Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+  ```
 
 ---
 
